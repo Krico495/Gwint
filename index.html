@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Gwint – Gra Karciana</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- EKRAN TYTUŁOWY -->
+  <div id="screen-title" class="screen active">
+    <div class="title-bg"></div>
+    <div class="title-content">
+      <div class="medallion">⚔️</div>
+      <h1 class="game-title">GWINT</h1>
+      <p class="subtitle">Gra Karciana</p>
+      <p class="tagline">„Nie wszystkie walki toczą się mieczem"</p>
+      <button class="btn-main" id="btn-start">Rozpocznij Grę</button>
+      <button class="btn-secondary" id="btn-rules">Zasady</button>
+    </div>
+  </div>
+
+  <!-- EKRAN ZASAD -->
+  <div id="screen-rules" class="screen">
+    <div class="rules-panel">
+      <h2>📜 Zasady Gry</h2>
+      <ul>
+        <li><strong>🎯 Cel:</strong> Wygraj 2 z 3 rund, mając więcej punktów siły.</li>
+        <li><strong>🃏 Typy kart:</strong><br>⚔️ Piechota (rząd bliski)<br>🏹 Łucznicy (rząd dystansowy)<br>💣 Oblężenie (rząd oblężniczy)</li>
+        <li><strong>✨ Efekty:</strong><br>🕵️ Szpieg – graj na polu wroga, dobierasz 2 karty<br>❤️ Lecznik – przywraca kartę z cmentarza<br>⭐ Dowódca – podwaja siłę rzędu</li>
+        <li><strong>🏳️ Pas:</strong> Możesz spasować by zachować karty na kolejną rundę.</li>
+      </ul>
+      <button class="btn-main" id="btn-rules-back">Powrót</button>
+    </div>
+  </div>
+
+  <!-- EKRAN GRY -->
+  <div id="screen-game" class="screen">
+
+    <!-- NAGŁÓWEK -->
+    <header class="game-header">
+      <div class="player-info enemy">
+        <span class="player-icon">👹</span>
+        <span class="player-name">Nilfgaard</span>
+        <div class="lives" id="enemy-lives"></div>
+      </div>
+      <div class="round-info">
+        <span id="round-label">Runda 1</span>
+        <div class="scores">
+          <span id="enemy-total" class="score-num enemy-color">0</span>
+          <span class="score-sep">vs</span>
+          <span id="player-total" class="score-num player-color">0</span>
+        </div>
+      </div>
+      <div class="player-info player">
+        <div class="lives" id="player-lives"></div>
+        <span class="player-name">Północ</span>
+        <span class="player-icon">🦅</span>
+      </div>
+    </header>
+
+    <!-- POLE BITWY -->
+    <div class="battlefield">
+
+      <!-- POLE WROGA -->
+      <div class="field enemy-field">
+        <div class="field-row" id="row-enemy-siege">
+          <div class="row-label">💣<span class="row-score" id="score-enemy-siege">0</span></div>
+          <div class="row-cards" id="cards-enemy-siege"></div>
+        </div>
+        <div class="field-row" id="row-enemy-ranged">
+          <div class="row-label">🏹<span class="row-score" id="score-enemy-ranged">0</span></div>
+          <div class="row-cards" id="cards-enemy-ranged"></div>
+        </div>
+        <div class="field-row" id="row-enemy-melee">
+          <div class="row-label">⚔️<span class="row-score" id="score-enemy-melee">0</span></div>
+          <div class="row-cards" id="cards-enemy-melee"></div>
+        </div>
+      </div>
+
+      <!-- SEPARATOR -->
+      <div class="field-divider">
+        <div class="divider-line"></div>
+        <div class="turn-indicator" id="turn-indicator">Twój ruch</div>
+        <div class="divider-line"></div>
+      </div>
+
+      <!-- POLE GRACZA -->
+      <div class="field player-field">
+        <div class="field-row clickable" id="row-player-melee" data-row="melee">
+          <div class="row-label">⚔️<span class="row-score" id="score-player-melee">0</span></div>
+          <div class="row-cards" id="cards-player-melee"></div>
+        </div>
+        <div class="field-row clickable" id="row-player-ranged" data-row="ranged">
+          <div class="row-label">🏹<span class="row-score" id="score-player-ranged">0</span></div>
+          <div class="row-cards" id="cards-player-ranged"></div>
+        </div>
+        <div class="field-row clickable" id="row-player-siege" data-row="siege">
+          <div class="row-label">💣<span class="row-score" id="score-player-siege">0</span></div>
+          <div class="row-cards" id="cards-player-siege"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RĘKA GRACZA -->
+    <div class="hand-area">
+      <div class="hand-header">
+        <span id="hand-count">Ręka: 0 kart</span>
+        <button class="btn-pass" id="btn-pass">🏳️ Pas</button>
+      </div>
+      <div class="hand-cards" id="hand-cards"></div>
+    </div>
+
+    <!-- WYBRАНА KARTA -->
+    <div class="selected-card-panel" id="selected-panel" style="display:none;">
+      <div class="selected-card-info" id="selected-info"></div>
+      <div class="selected-hint">Dotknij rzędu ↑ aby zagrać</div>
+      <button class="btn-cancel" id="btn-cancel">✕ Anuluj</button>
+    </div>
+
+  </div>
+
+  <!-- EKRAN KOŃCA RUNDY -->
+  <div id="screen-round-end" class="screen">
+    <div class="result-panel">
+      <div class="result-icon" id="round-result-icon">⚔️</div>
+      <h2 id="round-result-title">Koniec Rundy</h2>
+      <p id="round-result-desc"></p>
+      <div class="score-breakdown" id="score-breakdown"></div>
+      <button class="btn-main" id="btn-next-round">Następna Runda</button>
+    </div>
+  </div>
+
+  <!-- EKRAN KOŃCA GRY -->
+  <div id="screen-game-end" class="screen">
+    <div class="result-panel final">
+      <div class="result-icon" id="final-icon">🏆</div>
+      <h2 id="final-title">Koniec Gry</h2>
+      <p id="final-desc"></p>
+      <button class="btn-main" id="btn-play-again">Zagraj Ponownie</button>
+      <button class="btn-secondary" id="btn-menu">Menu</button>
+    </div>
+  </div>
+
+  <!-- OVERLAY POWIADOMIEŃ -->
+  <div id="notification" class="notification hidden"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
